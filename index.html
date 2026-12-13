@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17142b">
+<title>PiBet Sport — Démo</title>
+<style>
+:root{--bg:#101322;--panel:#1b2034;--panel2:#252b43;--purple:#7543a5;--gold:#f4c45e;--muted:#aab1c5;--white:#f8f8fc;--green:#43c58a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 16px 20px;background:linear-gradient(130deg,#3e245f,#7543a5);border-radius:0 0 22px 22px}
+.top{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:10px;align-items:center;font-size:21px;font-weight:800}.logo{width:42px;height:42px;border-radius:13px;background:#241b39;display:grid;place-items:center;color:var(--gold);font-size:22px}
+.pill{font-size:11px;font-weight:700;color:#241b39;background:var(--gold);padding:5px 9px;border-radius:20px}
+h1{font-size:24px;margin:20px 0 5px}header p{margin:0;color:#eee0ff;font-size:13px}
+main{max-width:720px;margin:auto;padding:16px}.notice{background:#2c293b;border:1px solid #59446f;color:#e9dafa;padding:11px 12px;border-radius:12px;font-size:12px;line-height:1.5;margin-bottom:16px}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:20px 0 10px}.section-title h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}
+.card{background:var(--panel);border:1px solid #30364d;border-radius:16px;padding:14px;margin-bottom:12px}
+.league{font-size:11px;color:var(--muted);margin-bottom:12px}.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;font-weight:700;gap:8px}.vs{color:var(--gold);font-size:12px}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:12px 0}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.choice{border:1px solid #55516a;background:var(--panel2);color:white;border-radius:10px;padding:11px 5px;font-weight:800}.choice small{display:block;color:var(--muted);font-weight:500;font-size:10px;margin-top:3px}.choice.selected{background:var(--purple);border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:var(--panel);border-radius:14px;padding:14px}.stat b{display:block;font-size:22px;color:var(--gold)}.stat span{font-size:11px;color:var(--muted)}
+nav{position:sticky;bottom:0;background:#171a2b;border-top:1px solid #34394f;display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));margin-top:18px}
+nav button{background:none;border:0;color:var(--muted);font-size:11px}nav button.active{color:var(--gold)}nav b{display:block;font-size:18px;margin-bottom:2px}
+footer{text-align:center;color:#7f879f;font-size:10px;padding:12px}
+button{cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand"><div class="logo">π</div>PiBet Sport</div><span class="pill">DÉMO TESTNET</span></div>
+ <h1>Pronostique. Progresse.</h1><p>Le sport rassemble, les pronostics rapprochent.</p>
+</header>
+<main>
+ <div class="notice"><b>Version de démonstration :</b> matchs fictifs, points simulés. Aucun pari en argent réel, aucun paiement Pi et aucune connexion Pi active pour le moment.</div>
+ <div class="stats">
+  <div class="stat"><b id="points">0</b><span>Mes points de démonstration</span></div>
+  <div class="stat"><b id="count">0</b><span>Pronostics enregistrés</span></div>
+ </div>
+ <div class="section-title"><h2>⚽ Matchs à pronostiquer</h2><span class="muted">Exemples fictifs</span></div>
+ <section id="matches"></section>
+ <div class="section-title"><h2>🏆 Classement de démonstration</h2></div>
+ <div class="card"><div style="display:flex;justify-content:space-between"><b>1. Toi</b><b id="rankpoints">0 pts</b></div><div class="muted" style="margin-top:5px">Le classement réel sera activé avec le serveur.</div></div>
+</main>
+<nav><button class="active"><b>⌂</b>Accueil</button><button onclick="alert('Le profil sera ajouté dans une prochaine version.')"><b>♙</b>Profil</button><button onclick="alert('Le classement connecté sera ajouté avec la base de données.')"><b>♜</b>Classement</button></nav>
+<footer>PiBet Sport • Prototype local • Pas de paris réels</footer>
+<script>
+const games=[
+ {id:1,league:"LIGUE DE DÉMONSTRATION",home:"Étoiles FC",away:"Aigles United",time:"Match exemple • 18:00"},
+ {id:2,league:"LIGUE DE DÉMONSTRATION",home:"Montagne SC",away:"Rivière AC",time:"Match exemple • 20:00"},
+ {id:3,league:"LIGUE DE DÉMONSTRATION",home:"Soleil FC",away:"Tonnerre Club",time:"Match exemple • Demain"}
+];
+const picks={};
+function render(){
+ document.getElementById('matches').innerHTML=games.map(g=>`<article class="card">
+ <div class="league">${g.league}</div><div class="teams"><span>${g.home}</span><span class="vs">VS</span><span>${g.away}</span></div>
+ <div class="meta"><span>${g.time}</span><span>Choisis ton résultat</span></div>
+ <div class="choices">${[['1','Victoire domicile'],['N','Match nul'],['2','Victoire extérieur']].map(([v,l])=>`<button class="choice ${picks[g.id]===v?'selected':''}" onclick="pick(${g.id},'${v}')">${v}<small>${l}</small></button>`).join('')}</div>
+ </article>`).join('');
+ const n=Object.keys(picks).length;document.getElementById('count').textContent=n;
+ document.getElementById('points').textContent=n*10;document.getElementById('rankpoints').textContent=(n*10)+' pts';
+}
+function pick(id,v){picks[id]=v;render()}
+render();
+</script>
+</body></html>
